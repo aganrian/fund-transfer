@@ -45,5 +45,5 @@ Script database: `src/main/resources/db/migration`.
 | Budi | demo-key-budi | 1000000001 | 1.000.000 |
 | Siti | demo-key-siti | 2000000002 | 500.000 |
 
-## Batasan (untuk produksi)
+## Batasan (untuk production)
 Rate limiter in-memory (gunakan Redis untuk multi-instance), API key statis (gunakan OAuth2/JWT), HTTPS di gateway, satu mata uang (IDR), idempotency key belum punya masa berlaku.
