@@ -1,0 +1,15 @@
+### Transfer (kirim 2x untuk melihat Idempotent-Replayed: true)
+POST http://localhost:8080/api/v1/transfers
+Content-Type: application/json
+X-API-Key: demo-key-siti
+Idempotency-Key: refund-0001-abcd
+
+{ "sourceAccount": "2000000002", "targetAccount": "1000000001", "amount": 25000, "note": "return utang" }
+
+### Saldo tidak cukup (422)
+POST http://localhost:8080/api/v1/transfers
+Content-Type: application/json
+X-API-Key: demo-key-budi
+Idempotency-Key: demo-0002-abcd
+
+{ "sourceAccount": "1000000001", "targetAccount": "2000000002", "amount": 999999999 }
